@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red River — Inventar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app hidden" aria-hidden="true">
+    <div class="backdrop"></div>
+    <main class="shell storage-count-0" id="inv-shell" role="dialog" aria-labelledby="inv-title">
+      <header class="shell-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1 id="inv-title" class="shell-title">—</h1>
+            <p class="shell-sub" id="header-sub">Red River Roleplay</p>
+            <p class="shell-warehouse-line hidden" id="header-warehouse-line" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="meta-block">
+            <span class="meta-label">Traglast</span>
+            <span class="meta-value" id="meta-weight">— / — kg</span>
+            <div
+              class="meta-weight-bar-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Traglast"
+              id="meta-weight-bar-track"
+            >
+              <div class="meta-weight-bar-fill" id="meta-weight-bar"></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-close" id="btn-close" title="Schließen (ESC)">×</button>
+      </header>
+
+      <div class="shell-body storage-count-0" id="shell-body">
+        <section class="panel panel-main">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <label class="sr-only" for="search-input">Suche</label>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Item suchen…"
+                autocomplete="off"
+              />
+            </div>
+            <nav class="category-bar" id="category-bar" aria-label="Kategorien"></nav>
+          </div>
+          <div class="list-scroll">
+            <ul class="item-list" id="item-list"></ul>
+          </div>
+        </section>
+
+        <aside class="panel panel-side">
+          <div class="side-inner">
+            <h2 class="side-title">Details</h2>
+            <div class="detail-placeholder" id="detail-empty">
+              <p>Wähle einen Eintrag aus der Liste.</p>
+            </div>
+            <div class="detail-content hidden" id="detail-content">
+              <div class="detail-icon-wrap">
+                <div class="detail-icon" id="detail-icon" aria-hidden="true"></div>
+              </div>
+              <h3 class="detail-name" id="detail-name"></h3>
+              <p class="detail-sub" id="detail-sub"></p>
+              <p class="detail-count"><span class="detail-count-label">Anzahl</span>: <strong id="detail-count-value"></strong></p>
+              <div class="detail-actions">
+                <button type="button" class="btn btn-primary" data-action="use">Benutzen</button>
+                <button type="button" class="btn btn-ghost" data-action="give">Geben</button>
+                <button type="button" class="btn btn-ghost" data-action="place" id="detail-btn-place" hidden>
+                  Platzieren
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <section
+          class="panel panel-bag panel-storage"
+          id="panel-bag"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="storage-head">
+            <div class="storage-head-row">
+              <h2 class="storage-title" id="bag-title">Tasche</h2>
+              <span class="storage-id-chip" id="bag-id">—</span>
+            </div>
+            <div class="storage-weight-row">
+              <span class="meta-label">Gewicht</span>
+              <span class="meta-value storage-weight-value" id="bag-weight">— / — kg</span>
+            </div>
+          </div>
+          <div class="toolbar storage-toolbar">
+            <div class="search-wrap">
+              <label class="sr-only" for="bag-search-input">Tasche durchsuchen</label>
+              <input
+                type="search"
+                id="bag-search-input"
+                class="search-input"
+                placeholder="In der Tasche suchen…"
+                autocomplete="off"
+              />
+            </div>
+            <nav class="category-bar" id="bag-category-bar" aria-label="Taschen-Kategorien"></nav>
+          </div>
+          <div class="list-scroll" id="bag-list-scroll">
+            <ul class="item-list" id="bag-item-list"></ul>
+          </div>
+        </section>
+
+        <section
+          class="panel panel-trunk panel-storage"
+          id="panel-trunk"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="storage-head">
+            <div class="storage-head-row">
+              <h2 class="storage-title">Kofferraum</h2>
+              <span class="storage-id-chip" id="trunk-plate">—</span>
+            </div>
+            <div class="storage-weight-row">
+              <span class="meta-label">Gewicht</span>
+              <span class="meta-value storage-weight-value" id="trunk-weight">— / — kg</span>
+            </div>
+          </div>
+          <div class="toolbar storage-toolbar">
+            <div class="search-wrap">
+              <label class="sr-only" for="trunk-search-input">Kofferraum durchsuchen</label>
+              <input
+                type="search"
+                id="trunk-search-input"
+                class="search-input"
+                placeholder="Im Kofferraum suchen…"
+                autocomplete="off"
+              />
+            </div>
+            <nav class="category-bar" id="trunk-category-bar" aria-label="Kofferraum-Kategorien"></nav>
+          </div>
+          <div class="list-scroll" id="trunk-list-scroll">
+            <ul class="item-list" id="trunk-item-list"></ul>
+          </div>
+        </section>
+
+        <section
+          class="panel panel-warehouse panel-storage"
+          id="panel-warehouse"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="storage-head">
+            <div class="storage-head-row">
+              <h2 class="storage-title" id="warehouse-title">Lager</h2>
+              <span class="storage-id-chip" id="warehouse-id">—</span>
+            </div>
+            <div class="storage-weight-row">
+              <span class="meta-label">Gewicht</span>
+              <span class="meta-value storage-weight-value" id="warehouse-weight">— / — kg</span>
+            </div>
+          </div>
+          <div class="toolbar storage-toolbar">
+            <div class="search-wrap">
+              <label class="sr-only" for="warehouse-search-input">Lager durchsuchen</label>
+              <input
+                type="search"
+                id="warehouse-search-input"
+                class="search-input"
+                placeholder="Im Lager suchen…"
+                autocomplete="off"
+              />
+            </div>
+            <nav class="category-bar" id="warehouse-category-bar" aria-label="Lager-Kategorien"></nav>
+          </div>
+          <div class="list-scroll" id="warehouse-list-scroll">
+            <ul class="item-list" id="warehouse-item-list"></ul>
+          </div>
+        </section>
+      </div>
+
+      <footer class="shell-footer">
+        <span class="hint"><kbd>I</kbd> öffnen · <kbd>ESC</kbd> schließen</span>
+      </footer>
+    </main>
+
+    <div
+      id="ctx-menu"
+      class="ctx-menu hidden"
+      role="menu"
+      aria-hidden="true"
+      aria-label="Item-Aktionen"
+    ></div>
+
+    <div
+      id="transfer-modal"
+      class="transfer-modal hidden"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="transfer-modal-title"
+    >
+      <div class="transfer-modal__backdrop" id="transfer-modal-backdrop"></div>
+      <div class="transfer-modal__card">
+        <h3 class="transfer-modal__title" id="transfer-modal-title">Menge wählen</h3>
+        <p class="transfer-modal__sub" id="transfer-modal-sub"></p>
+        <div class="transfer-modal__field">
+          <label class="transfer-modal__label" for="transfer-qty-input">Anzahl</label>
+          <input
+            type="number"
+            id="transfer-qty-input"
+            class="transfer-modal__input"
+            min="1"
+            value="1"
+            inputmode="numeric"
+          />
+        </div>
+        <div class="transfer-modal__actions">
+          <button type="button" class="btn btn-ghost transfer-modal__all" id="transfer-btn-all">Alle</button>
+          <div class="transfer-modal__icon-row">
+            <button
+              type="button"
+              class="transfer-modal__icon-btn transfer-modal__icon-btn--ok"
+              id="transfer-btn-confirm"
+              title="Bestätigen"
+              aria-label="Bestätigen"
+            >
+              ✓
+            </button>
+            <button
+              type="button"
+              class="transfer-modal__icon-btn transfer-modal__icon-btn--cancel"
+              id="transfer-btn-cancel"
+              title="Abbrechen"
+              aria-label="Abbrechen"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
